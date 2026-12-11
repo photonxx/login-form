@@ -1,3 +1,4 @@
+
 import { checkLogin } from "./auth";
 
 function getElement<T extends HTMLElement>(selector: string): T {
@@ -15,17 +16,39 @@ const email = getElement<HTMLInputElement>("#email");
 const password = getElement<HTMLInputElement>("#password");
 const message = getElement<HTMLElement>("#message");
 const remember = getElement<HTMLInputElement>("#remember");
+const logout = getElement<HTMLButtonElement>("#logout");
+const socialButtons = getElement<HTMLElement>("#social-buttons");
+const separator = getElement<HTMLElement>("#separator");
 
-const savedEmail = localStorage.getItem("savedEmail");
+function showMessage(text: string, success = false) {
+    message.textContent = text;
+    message.className = success ? "success" : "error";
 
-if (savedEmail) {
-    email.value = savedEmail;
-    remember.checked = true;
+    email.setAttribute(
+        "aria-invalid",
+        String(
+            text === "Введите электронную почту" ||
+                text === "Некорректная электронная почта" ||
+                text === "Неверная почта или пароль",
+        ),
+    );
+
+    password.setAttribute(
+        "aria-invalid",
+        String(
+            text === "Введите пароль" ||
+                text === "Неверная почта или пароль",
+        ),
+    );
 }
 
-function showMessage(text: string, success: boolean) {
-    message.textContent = text;
-    message.style.color = success ? "green" : "red";
+function showSession(sessionEmail: string) {
+    form.hidden = true;
+    socialButtons.hidden = true;
+    separator.hidden = true;
+    logout.hidden = false;
+
+    showMessage("Вы успешно вошли в аккаунт! " + sessionEmail, true);
 }
 
 form.addEventListener("submit", (event) => {
@@ -34,15 +57,42 @@ form.addEventListener("submit", (event) => {
     const error = checkLogin(email.value, password.value, email.validity.typeMismatch);
 
     if (error) {
-        showMessage(error, false);
+        showMessage(error);
         return;
     }
 
+    localStorage.removeItem("demoSession");
+
     if (remember.checked) {
-        localStorage.setItem("savedEmail", email.value);
-    } else {
-        localStorage.removeItem("savedEmail");
+        localStorage.setItem("demoSession", email.value);
     }
 
-    showMessage("Вы успешно вошли в аккаунт!", true);
+    showSession(email.value);
+    password.value = "";
+    logout.focus();
 });
+
+logout.addEventListener("click", () => {
+    localStorage.removeItem("demoSession");
+
+    form.hidden = false;
+    socialButtons.hidden = false;
+    separator.hidden = false;
+    logout.hidden = true;
+
+    form.reset();
+    showMessage("");
+    email.focus();
+});
+
+socialButtons.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+        showMessage("Вход через социальные сети пока недоступен");
+    });
+});
+
+const savedSession = localStorage.getItem("demoSession");
+
+if (savedSession) {
+    showSession(savedSession);
+}
