@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { FormEvent } from "react";
 import { checkLogin } from "./auth";
 
@@ -7,10 +7,11 @@ type InputFieldProps = {
     label: string;
     type: string;
     value: string;
+    invalid: boolean;
     onChange: (value: string) => void;
 };
 
-function InputField({ id, label, type, value, onChange }: InputFieldProps) {
+function InputField({ id, label, type, value, invalid, onChange }: InputFieldProps) {
     return (
         <>
             <label htmlFor={id}>{label}</label>
@@ -20,6 +21,8 @@ function InputField({ id, label, type, value, onChange }: InputFieldProps) {
                 type={type}
                 value={value}
                 autoComplete={type === "email" ? "username" : "current-password"}
+                aria-invalid={invalid}
+                aria-describedby="message"
                 onChange={(event) => onChange(event.target.value)}
                 required
             />
@@ -27,21 +30,35 @@ function InputField({ id, label, type, value, onChange }: InputFieldProps) {
     );
 }
 
-function SocialButtons() {
+function SocialButtons({ onClick }: { onClick: () => void }) {
     return (
         <div className="social-buttons">
-            <button type="button">Войти через Google</button>
-            <button type="button">Войти через GitHub</button>
+            <button type="button" onClick={onClick}>
+                Войти через Google
+            </button>
+            <button type="button" onClick={onClick}>
+                Войти через GitHub
+            </button>
         </div>
     );
 }
 
 export function LoginForm() {
-    const [email, setEmail] = useState(() => localStorage.getItem("savedEmail") || "");
+    const [session, setSession] = useState(() => localStorage.getItem("demoSession") || "");
+
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [remember, setRemember] = useState(Boolean(email));
+    const [remember, setRemember] = useState(false);
     const [message, setMessage] = useState("");
-    const [success, setSuccess] = useState(false);
+
+    const previousSession = useRef(session);
+
+    useEffect(() => {
+        if (previousSession.current !== session) {
+            document.getElementById(session ? "logout" : "email")?.focus();
+            previousSession.current = session;
+        }
+    }, [session]);
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -52,31 +69,53 @@ export function LoginForm() {
 
         if (error) {
             setMessage(error);
-            setSuccess(false);
             return;
         }
 
+        localStorage.removeItem("demoSession");
+
         if (remember) {
-            localStorage.setItem("savedEmail", email);
-        } else {
-            localStorage.removeItem("savedEmail");
+            localStorage.setItem("demoSession", email);
         }
 
-        setMessage("Вы успешно вошли в аккаунт!");
-        setSuccess(true);
+        setSession(email);
+        setPassword("");
+        setMessage("");
+    }
+
+    function handleLogout() {
+        localStorage.removeItem("demoSession");
+
+        setSession("");
+        setEmail("");
+        setPassword("");
+        setRemember(false);
+        setMessage("");
     }
 
     return (
         <>
-            <SocialButtons />
-            <p>или</p>
+            {!session && (
+                <>
+                    <SocialButtons
+                        onClick={() => setMessage("Вход через социальные сети пока недоступен")}
+                    />
 
-            <form id="login-form" onSubmit={handleSubmit} noValidate>
+                    <p>или</p>
+                </>
+            )}
+
+            <form id="login-form" onSubmit={handleSubmit} noValidate hidden={Boolean(session)}>
                 <InputField
                     id="email"
                     label="Электронная почта"
                     type="email"
                     value={email}
+                    invalid={
+                        message === "Введите электронную почту" ||
+                        message === "Некорректная электронная почта" ||
+                        message === "Неверная почта или пароль"
+                    }
                     onChange={setEmail}
                 />
 
@@ -85,6 +124,9 @@ export function LoginForm() {
                     label="Пароль"
                     type="password"
                     value={password}
+                    invalid={
+                        message === "Введите пароль" || message === "Неверная почта или пароль"
+                    }
                     onChange={setPassword}
                 />
 
@@ -99,11 +141,17 @@ export function LoginForm() {
                 </label>
 
                 <button type="submit">Войти</button>
-
-                <p id="message" aria-live="polite" style={{ color: success ? "green" : "red" }}>
-                    {message}
-                </p>
             </form>
+
+            <p id="message" aria-live="polite" className={session ? "success" : "error"}>
+                {session ? "Вы успешно вошли в аккаунт! " + session : message}
+            </p>
+
+            {session && (
+                <button type="button" id="logout" onClick={handleLogout}>
+                    Выйти
+                </button>
+            )}
         </>
     );
 }
