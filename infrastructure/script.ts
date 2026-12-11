@@ -1,11 +1,28 @@
-const form = document.getElementById("login-form");
-const email = document.getElementById("email");
-const password = document.getElementById("password");
-const message = document.getElementById("message");
-const remember = document.getElementById("remember");
+function getElement<T extends HTMLElement>(selector: string): T {
+    const element = document.querySelector<T>(selector);
 
-const correctEmail = "user@mail.ru";
-const correctPassword = "password123";
+    if (!element) {
+        throw new Error("Элемент не найден: " + selector);
+    }
+
+    return element;
+}
+
+const form = getElement<HTMLFormElement>("#login-form");
+const email = getElement<HTMLInputElement>("#email");
+const password = getElement<HTMLInputElement>("#password");
+const message = getElement<HTMLElement>("#message");
+const remember = getElement<HTMLInputElement>("#remember");
+
+type Credentials = {
+    email: string;
+    password: string;
+};
+
+const correctCredentials: Credentials = {
+    email: "user@mail.ru",
+    password: "password123"
+};
 
 const savedEmail = localStorage.getItem("savedEmail");
 
@@ -14,7 +31,7 @@ if (savedEmail) {
     remember.checked = true;
 }
 
-function showMessage(text, success) {
+function showMessage(text: string, success: boolean) {
     message.textContent = text;
     message.style.color = success ? "green" : "red";
 }
@@ -27,9 +44,9 @@ form.addEventListener("submit", (event) => {
     } else if (email.validity.typeMismatch) {
         showMessage("Некорректная электронная почта", false);
     } else if (password.value === "") {
-    showMessage("Введите пароль", false);
-    } else if (email.value === correctEmail &&
-               password.value === correctPassword) {
+        showMessage("Введите пароль", false);
+    } else if (email.value === correctCredentials.email &&
+               password.value === correctCredentials.password) {
 
         if (remember.checked) {
             localStorage.setItem("savedEmail", email.value);
