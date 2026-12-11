@@ -1,0 +1,11 @@
+{
+    "name": "login-form",
+    "version": "1.0.0",
+    "description": "Интерактивная форма авторизации",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": "24.24.0",
+        "npm": "11.21.3"
+    }
+}
