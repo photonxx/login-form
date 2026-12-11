@@ -7,50 +7,7 @@
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <header>
-            <h1></h1>
-        </header>
-
-        <main>
-            <section class="login-card">
-                <h2>Вход в аккаунт</h2>
-
-                <div class="social-buttons">
-                    <button type="button">Войти через Google</button>
-                    <button type="button">Войти через GitHub</button>
-                </div>
-
-                <p>или</p>
-
-                <form id="login-form" novalidate>
-                    <label for="email">Электронная почта</label>
-                    <input type="email" id="email" name="email" autocomplete="username" required />
-
-                    <label for="password">Пароль</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        autocomplete="current-password"
-                        required
-                    />
-
-                    <label class="remember">
-                        <input type="checkbox" id="remember" />
-                        Запомнить меня
-                    </label>
-
-                    <button type="submit">Войти</button>
-
-                    <p id="message" aria-live="polite"></p>
-                </form>
-            </section>
-        </main>
-
-        <footer>
-            <p>2026 Account</p>
-        </footer>
-
-        <script type="module" src="script.ts"></script>
+        <div id="root"></div>
+        <script type="module" src="main.tsx"></script>
     </body>
 </html>
