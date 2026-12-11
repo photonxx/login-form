@@ -2,9 +2,17 @@ const form = document.getElementById("login-form");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const message = document.getElementById("message");
+const remember = document.getElementById("remember");
 
 const correctEmail = "user@mail.ru";
 const correctPassword = "password123";
+
+const savedEmail = localStorage.getItem("savedEmail");
+
+if (savedEmail) {
+    email.value = savedEmail;
+    remember.checked = true;
+}
 
 function showMessage(text, success) {
     message.textContent = text;
@@ -24,6 +32,13 @@ form.addEventListener("submit", (event) => {
         showMessage("Пароль должен содержать хотя бы одну цифру", false);
     } else if (email.value === correctEmail &&
                password.value === correctPassword) {
+
+        if (remember.checked) {
+            localStorage.setItem("savedEmail", email.value);
+        } else {
+            localStorage.removeItem("savedEmail");
+        }
+
         showMessage("Вы успешно вошли в аккаунт!", true);
     } else {
         showMessage("Неверная почта или пароль", false);
