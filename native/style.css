@@ -73,7 +73,7 @@ input[type="email"],
 input[type="password"] {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #767676;
     border-radius: 6px;
     font-size: 15px;
 }
@@ -187,4 +187,28 @@ button, input {
         animation: none;
         transition: none;
     }
+}
+[hidden] {
+    display: none !important;
+}
+
+#message:not(:empty) {
+    margin-top: 15px;
+}
+
+#message.error {
+    color: #b91c1c;
+}
+
+#message.success {
+    color: #166534;
+}
+
+input[aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+#logout {
+    width: 100%;
+    margin-top: 15px;
 }

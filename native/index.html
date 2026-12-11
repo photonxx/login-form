@@ -4,32 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Авторизация</title>
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1></h1>
+        <h1>Личный кабинет</h1>
     </header>
 
     <main>
         <section class="login-card">
             <h2>Вход в аккаунт</h2>
 
-            <div class="social-buttons">
+            <div class="social-buttons" id="social-buttons">
                 <button type="button">Войти через Google</button>
                 <button type="button">Войти через GitHub</button>
             </div>
 
-            <p>или</p>
+            <p id="separator">или</p>
 
-            <form id="login-form">
+            <form id="login-form" novalidate>
                 <label for="email">Электронная почта</label>
                 <input type="email" id="email" name="email"
-                       autocomplete="username" required>
+                       autocomplete="username" aria-describedby="message" required>
 
                 <label for="password">Пароль</label>
                 <input type="password" id="password" name="password"
-                       autocomplete="current-password" required>
+                       autocomplete="current-password" aria-describedby="message" required>
 
                 <label class="remember">
                     <input type="checkbox" id="remember">
@@ -37,14 +37,17 @@
                 </label>
 
                 <button type="submit">Войти</button>
-
-                <p id="message" aria-live="polite"></p>
             </form>
+
+            <p id="message" aria-live="polite"></p>
+            <button type="button" id="logout" hidden>Выйти</button>
         </section>
     </main>
 
     <footer>
-        <p>2026 Account</p>
+        <p>2026 Личный кабинет</p>
     </footer>
-<script src="script.js"></script></body>
+
+    <script src="script.js"></script>
+</body>
 </html>
