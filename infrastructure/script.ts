@@ -1,4 +1,3 @@
-
 import { checkLogin } from "./auth";
 
 function getElement<T extends HTMLElement>(selector: string): T {
@@ -35,10 +34,7 @@ function showMessage(text: string, success = false) {
 
     password.setAttribute(
         "aria-invalid",
-        String(
-            text === "Введите пароль" ||
-                text === "Неверная почта или пароль",
-        ),
+        String(text === "Введите пароль" || text === "Неверная почта или пароль"),
     );
 }
 
