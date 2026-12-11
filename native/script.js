@@ -26,10 +26,8 @@ form.addEventListener("submit", (event) => {
         showMessage("Введите электронную почту", false);
     } else if (email.validity.typeMismatch) {
         showMessage("Некорректная электронная почта", false);
-    } else if (password.value.length < 8) {
-        showMessage("Пароль должен содержать минимум 8 символов", false);
-    } else if (!/\d/.test(password.value)) {
-        showMessage("Пароль должен содержать хотя бы одну цифру", false);
+    } else if (password.value === "") {
+    showMessage("Введите пароль", false);
     } else if (email.value === correctEmail &&
                password.value === correctPassword) {
 
