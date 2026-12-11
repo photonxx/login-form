@@ -21,7 +21,7 @@ type Credentials = {
 
 const correctCredentials: Credentials = {
     email: "user@mail.ru",
-    password: "password123"
+    password: "password123",
 };
 
 const savedEmail = localStorage.getItem("savedEmail");
@@ -45,9 +45,10 @@ form.addEventListener("submit", (event) => {
         showMessage("Некорректная электронная почта", false);
     } else if (password.value === "") {
         showMessage("Введите пароль", false);
-    } else if (email.value === correctCredentials.email &&
-               password.value === correctCredentials.password) {
-
+    } else if (
+        email.value === correctCredentials.email &&
+        password.value === correctCredentials.password
+    ) {
         if (remember.checked) {
             localStorage.setItem("savedEmail", email.value);
         } else {

@@ -140,8 +140,12 @@ footer {
     background: white;
     border-top: 1px solid #ddd;
 }
-button, input {
-    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+button,
+input {
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
 }
 
 .login-card {
